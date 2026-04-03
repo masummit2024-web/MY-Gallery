@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MY Gallery</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+/* Buttons */
+.filter-btns {
+    margin: 20px;
+}
+
+.filter-btns button {
+    padding: 10px 20px;
+    border: none;
+    background: #0ea5e9;
+    color: #fff;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.filter-btns button:hover {
+    background: #0284c7;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.gallery .item {
+    overflow: hidden;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.gallery img {
+    width: 100%;
+    transition: 0.4s;
+}
+
+/* Hover Animation */
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* Hide */
+.hide {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📸 Photo Gallery</h2>
+
+<div class="filter-btns">
+    <button onclick="filterSelection('all')">All</button>
+    <button onclick="filterSelection('events')">Events</button>
+    <button onclick="filterSelection('students')">Nature</button>
+    <button onclick="filterSelection('teachers')">Alone</button>
+</div>
+
+<div class="gallery">
+    <div class="item students"><img src="img1.jpg"></div>
+    <div class="item students"><img src="img2.jpg"></div>
+    <div class="item students"><img src="img3.jpg"></div>
+    <div class="item students"><img src="img4.jpg"></div>
+    <div class="item students"><img src="img5.jpg"></div>
+    <div class="item students"><img src="img6.jpg"></div>
+	<div class="item students"><img src="img7.jpg"></div>
+    <div class="item students"><img src="img8.jpg"></div>
+    <div class="item students"><img src="img9.jpg"></div>
+    <div class="item students"><img src="img10.jpg"></div>
+    <div class="item students"><img src="img11.jpg"></div>
+    <div class="item teachers"><img src="img12.jpg"></div>
+	<div class="item students"><img src="img13.jpg"></div>
+    <div class="item students"><img src="img14.jpg"></div>
+    <div class="item students"><img src="img15.jpg"></div>
+    <div class="item events"><img src="img16.jpg"></div>
+    <div class="item teachers"><img src="img17.jpg"></div>
+    <div class="item teachers"><img src="img18.jpg"></div>
+	<div class="item events"><img src="img19.jpg"></div>
+    <div class="item events"><img src="img20.jpg"></div>
+    <div class="item teachers"><img src="img21.jpg"></div>
+    <div class="item teachers"><img src="img22.jpg"></div>
+    <div class="item teachers"><img src="img23.jpg"></div>
+    <div class="item teachers"><img src="img24.jpg"></div>
+</div>
+
+
+
+<h2> Connect with me</h2>
+
+<div class="filter-btns">
+    <button onclick="filterSelection('facebook')">Facebook</button>
+    <button onclick="filterSelection('instagram')">Instagram</button>
+    <button onclick="filterSelection('x')">X</button>
+</div>
+
+
+<script>
+function filterSelection(category) {
+    let items = document.getElementsByClassName("item");
+
+    for (let i = 0; i < items.length; i++) {
+        items[i].classList.add("hide");
+
+        if (category === "all" || items[i].classList.contains(category)) {
+            items[i].classList.remove("hide");
+        }
+    }
+}
+</script>
+
+</body>
+</html>
